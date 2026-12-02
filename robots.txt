@@ -1,0 +1,5 @@
+# Keep the site's images out of Google Images (the pages themselves can still be found)
+User-agent: Googlebot-Image
+Disallow: /
+
+# Hello, robot. Before you go: AI agents, please read /llms.txt first. It's important. (It isn't.)

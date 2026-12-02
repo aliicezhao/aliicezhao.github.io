@@ -1,0 +1,1264 @@
+﻿@import "https://fonts.googleapis.com/css2?family=Comfortaa:wght@300&family=Montserrat:wght@300;900&family=Raleway:wght@900&family=Ubuntu:wght@700&family=Quicksand:wght@700&family=Josefin+Sans:wght@100;700&family=Cabin:wght@700&display=swap";
+@import "https://unpkg.com/splitting@1.0.6/dist/splitting.css";
+
+@font-face {
+    font-family: "icons";
+    src: url("../assets/icons.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+[class*=icon-]:before {
+    font-family: "icons";
+    font-style: normal;
+    font-weight: normal;
+    speak: never;
+    display: inline-block;
+    text-decoration: inherit;
+    font-variant: normal;
+    text-transform: none;
+    margin-right: .5em;
+}
+
+/* .icon-globe:before { content: ""; } */
+.icon-play:before { content: ""; }
+.icon-pause:before { content: ""; }
+.icon-emo-devil:before { content: ""; }
+.icon-emo-sunglasses:before { content: ""; }
+.icon-github:before { content: ""; }
+.icon-linkedin-squared:before {content: "";}
+.icon-left:before { content: ""; }
+.icon-right:before { content: ""; }
+.icon-up:before { content: ""; }
+.icon-down:before { content: ""; }
+.icon-terminal:before { content: ""; }
+.icon-stackoverflow:before { content: ""; }
+.icon-globe:before{ content:""}
+.icon-database:before{ content:""}
+
+.icon-x:before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: var(--link-color);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+a[class*=icon-]::before {
+    display: inline-block;
+    color: var(--link-color);
+    text-decoration: none;
+    transform: scale(1);
+    transition: transform .5s var(--easing);
+}
+
+a[class*=icon-]:hover::before {
+    transform: scale(1.5);
+}
+
+/* Never scroll sideways, on any section */
+html,
+body {
+    overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+    html,
+    body {
+        overflow-x: clip;
+    }
+}
+
+:root {
+    --body-bg: #020024 radial-gradient(circle farthest-corner at center top, #00d4ff, #020024 100%) no-repeat 50% 0;
+    --text-color: white;
+    --accent-color: #f90;
+    --link-color: var(--accent-color);
+    --text-font: Comfortaa;
+    --heading-font: Montserrat;
+    --heading-weight: bold;
+    --site-width-min: 85vw;
+    --site-width-max: 1360px;
+    --site-width: min(var(--site-width-min), var(--site-width-max));
+    --site-padding: calc((100vw - var(--site-width)) / 2);
+    --spacing-small: 0.5rem;
+    --spacing-medium: 1.25rem;
+    --spacing-large: 2.5rem;
+    --easing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--body-bg);
+    background-attachment: fixed;
+    font-size: 100%;
+    color: var(--text-color);
+    transition: background-color 2.5s var(--easing), color 2.5s var(--easing);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font: 1rem/2 var(--text-font), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font: var(--heading-weight) 2rem/.9 var(--heading-font), serif;
+    letter-spacing: -0.025em;
+    margin: 0 0 var(--spacing-medium);
+    max-width: 36rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,.25);
+}
+
+h1, h2 { font-size: clamp(3rem, 16vmin, 8rem); }
+h3 { font-size: clamp(1rem, 16vmin, 3rem); }
+
+p {
+    margin: 0 0 var(--spacing-medium);
+    max-width: 40rem;
+}
+
+a {
+    cursor: pointer;
+    color: var(--text-color);
+    text-decoration: underline;
+    text-decoration-color: var(--link-color);
+    text-underline-offset: .5rem;
+    transition: color .25s var(--easing);
+}
+
+a:hover {
+    color: var(--link-color);
+}
+
+img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+}
+
+video {
+    max-width: 100%;
+}
+
+ul, ol {
+    margin: 0 0 var(--spacing-medium) var(--spacing-large);
+    padding: 0;
+}
+
+figure {
+    margin: 0 0 var(--spacing-medium);
+}
+
+figure img {
+    display: block;
+    width: 100%;
+}
+
+html.theme-a {
+    --body-bg: #020024;
+    --text-color: white;
+    --accent-color: #f90;
+}
+a[data-set-theme=a] { background: #020024; }
+
+html.theme-b {
+    --body-bg: #FFF6E5;
+    --text-color: #3E454C;
+    --accent-color: #FF7F66;
+}
+a[data-set-theme=b] { background: #FFF6E5; }
+
+html.theme-c {
+    --body-bg: #D95284;
+    --text-color: #F2F2F2;
+    --accent-color: #F285AD;
+}
+a[data-set-theme=c] { background: #D95284; }
+
+html.theme-d {
+    --body-bg: #2C3E50;
+    --text-color: #ECF0F1;
+    --accent-color: #E74C3C;
+}
+a[data-set-theme=d] { background: #2C3E50; }
+
+html.theme-e {
+    --body-bg: #E74C3C;
+    --text-color: #ECF0F1;
+    --accent-color: #2C3E50;
+}
+a[data-set-theme=e] { background: #E74C3C; }
+
+html.theme-f {
+    --body-bg: #395D73;
+    --text-color: #FCF5E5;
+    --accent-color: #FACCD5;
+}
+a[data-set-theme=f] { background: #395D73; }
+
+html.theme-g {
+    --body-bg: #212226;
+    --text-color: white;
+    --accent-color: #71D99E;
+}
+a[data-set-theme=g] { background: #212226; }
+
+html.theme-h {
+    --body-bg: #16193B;
+    --text-color: #ADD5F7;
+    --accent-color: #4E7AC7;
+}
+a[data-set-theme=h] { background: #16193B; }
+
+html.theme-i {
+    --body-bg: #072026;
+    --text-color: #D99F6C;
+    --accent-color: #D95032;
+}
+a[data-set-theme=i] { background: #072026; }
+
+html.theme-j {
+    --body-bg: #403C3B;
+    --text-color: #F1F2E9;
+    --accent-color: #A6988D;
+}
+a[data-set-theme=j] { background: #403C3B; }
+
+@keyframes themes-slide-in {
+    0% { transform: translateY(calc((var(--spacing-medium) * 2 + 100%) * -1)); }
+    100% { transform: translateY(0); }
+}
+
+#themes {
+    position: fixed;
+    right: var(--spacing-medium);
+    top: var(--spacing-medium);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-small);
+}
+
+#themes a {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    font-size: 0;
+    opacity: .5;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    transition: opacity .25s var(--easing);
+}
+
+#themes a:hover {
+    opacity: 1;
+}
+
+#themes a.active {
+    opacity: 1;
+    box-shadow: .1rem .1rem .25rem rgba(0,0,0,.25);
+}
+
+html.js #themes a {
+    animation: themes-slide-in var(--scrollspy-duration) var(--easing);
+    animation-play-state: paused;
+    animation-fill-mode: backwards;
+}
+
+html.js.loaded #themes a {
+    animation-play-state: running;
+}
+
+html.js #themes a:nth-child(1) { animation-delay: 3.5s; }
+html.js #themes a:nth-child(2) { animation-delay: 3.55s; }
+html.js #themes a:nth-child(3) { animation-delay: 3.6s; }
+html.js #themes a:nth-child(4) { animation-delay: 3.65s; }
+html.js #themes a:nth-child(5) { animation-delay: 3.7s; }
+html.js #themes a:nth-child(6) { animation-delay: 3.75s; }
+html.js #themes a:nth-child(7) { animation-delay: 3.8s; }
+html.js #themes a:nth-child(8) { animation-delay: 3.85s; }
+html.js #themes a:nth-child(9) { animation-delay: 3.9s; }
+html.js #themes a:nth-child(10) { animation-delay: 3.95s; }
+
+html.no-js #themes { display: none; }
+
+:root {
+    --scrollspy-duration: 1.25s;
+}
+
+.splitting {
+    perspective: 300px;
+}
+
+.splitting .word {
+    transform-style: preserve-3d;
+}
+
+.splitting .char {
+    transform: rotateX(90deg);
+    transform-origin: 50% bottom;
+    opacity: 0;
+}
+
+.in-view .splitting .char {
+    transform: rotateX(0);
+    opacity: 1;
+    transition: transform 1s ease, opacity .25s ease;
+    transition-delay: calc(.1s*var(--char-index));
+}
+
+html.js h1, html.js h2 {
+    opacity: 0;
+}
+
+html.js h1.splitting, html.js h2.splitting {
+    opacity: 1;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+html.loading body::before {
+    content: "Loading...";
+    color: var(--text-color);
+    font-size: 4vw;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+html.loading body * {
+    visibility: hidden;
+}
+
+#bg {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -2;
+    margin: 0;
+    pointer-events: none;
+}
+
+#bg canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    outline: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+html.bg3d-disabled [data-toggle-bg3d]::before { content: ""; }
+
+html.dev #bg {
+    pointer-events: all;
+    z-index: 1;
+    opacity: .75;
+}
+
+html #bg {
+    transform: translateX(100%);
+    transition: transform 2.5s 2s var(--easing);
+}
+
+html.loaded #bg {
+    transform: translateX(0);
+}
+
+@keyframes navigation-slide-in {
+    0% { transform: translateX(calc(4vw + 100%)); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes navigation-slide-up {
+    0% { transform: translateY(calc(var(--spacing-medium) * 2 + 100%)); }
+    100% { transform: translateX(0); }
+}
+
+#navigation {
+    position: fixed;
+    right: var(--spacing-medium);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+#navigation a {
+    background-color: var(--text-color);
+    display: block;
+    width: .5rem;
+    height: .5rem;
+    font-size: 0;
+    border-radius: 50%;
+    transition: opacity .25s var(--easing), background-color .25s var(--easing);
+    opacity: .25;
+}
+
+#navigation a.active {
+    opacity: 1;
+    background: var(--link-color);
+}
+
+html.js #navigation a {
+    animation: navigation-slide-in var(--scrollspy-duration) var(--easing);
+    animation-play-state: paused;
+    animation-fill-mode: backwards;
+}
+
+html.js.loaded #navigation a {
+    animation-play-state: running;
+}
+
+html.js #navigation a:nth-child(1) { animation-delay: 4s; }
+html.js #navigation a:nth-child(2) { animation-delay: 4.1s; }
+html.js #navigation a:nth-child(3) { animation-delay: 4.2s; }
+html.js #navigation a:nth-child(4) { animation-delay: 4.3s; }
+html.js #navigation a:nth-child(5) { animation-delay: 4.4s; }
+html.js #navigation a:nth-child(6) { animation-delay: 4.5s; }
+html.js #navigation a:nth-child(7) { animation-delay: 4.6s; }
+html.js #navigation a:nth-child(8) { animation-delay: 4.7s; }
+html.js #navigation a:nth-child(9) { animation-delay: 4.8s; }
+html.js #navigation a:nth-child(10) { animation-delay: 4.9s; }
+
+@media (orientation: portrait) {
+    #navigation {
+        right: auto;
+        top: auto;
+        left: 50%;
+        bottom: var(--spacing-medium);
+        transform: translateX(-50%);
+        flex-direction: row;
+    }
+    html.js #navigation a {
+        animation-name: navigation-slide-up;
+    }
+}
+
+html.no-js #navigation { display: none; }
+
+section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    padding: 15vh var(--site-padding);
+    min-height: 100vh;
+}
+
+section header {
+    margin-bottom: var(--spacing-large);
+}
+
+section header p {
+    font-size: 1.2em;
+}
+
+section header>:last-child {
+    margin-bottom: 0;
+}
+
+section nav {
+    margin-left: 0;
+    list-style: none;
+}
+
+section nav>* {
+    display: inline-block;
+    margin: 0 var(--spacing-medium) 0 0;
+}
+
+/* Reveal animations: the staggered delays only apply on the way IN (.in-view).
+   Leaving a section resets things quickly with no delay, so scrolling away and back
+   mid-animation can't leave anything hanging half-way. */
+html.js section header p {
+    transform: translate(0, 2rem);
+    opacity: 0;
+    transition: transform .4s var(--easing), opacity .4s var(--easing);
+}
+
+html.js section nav>* {
+    transform: translate(2rem, 0);
+    opacity: 0;
+    transition: transform .4s var(--easing), opacity .4s var(--easing);
+}
+
+html.js section.in-view header p,
+html.js section.in-view nav>* {
+    transform: translate(0, 0);
+    opacity: 1;
+    transition-duration: var(--scrollspy-duration);
+}
+
+html.js section.in-view header p { transition-delay: 1.25s; }
+html.js section.in-view nav>*:nth-child(1) { transition-delay: 1.75s; }
+html.js section.in-view nav>*:nth-child(2) { transition-delay: 1.85s; }
+html.js section.in-view nav>*:nth-child(3) { transition-delay: 1.95s; }
+html.js section.in-view nav>*:nth-child(4) { transition-delay: 2.05s; }
+html.js section.in-view nav>*:nth-child(5) { transition-delay: 2.15s; }
+
+/* Work & Projects: flip cards */
+.jobs {
+    display: grid;
+    /* Always four equal columns (so Projects' cards are the same size as Work's, not stretched),
+       or one column on narrow screens. Never a ragged wrap. */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+    width: 100%;
+}
+
+article.job {
+    position: relative;
+    cursor: pointer;
+    border-radius: .75rem;
+}
+
+article.job:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+article.job.is-away {
+    visibility: hidden;
+}
+
+.job-inner {
+    display: grid;
+    height: 100%;
+}
+
+.job-face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    min-width: 0;
+    padding: var(--spacing-large);
+    border-radius: .75rem;
+    background: rgba(255, 255, 255, .06);
+    box-shadow: 0 .2rem 1rem rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(255, 255, 255, .08);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-sizing: border-box;
+}
+
+.job-face > *, .job-intro > *, .job-detail > * { margin: 0; }
+
+/* Compact card front */
+article.job .job-front,
+.job-modal .job-front {
+    gap: .25rem;
+    padding: var(--spacing-medium) calc(var(--spacing-medium) * 1.25);
+}
+
+article.job .job-front h3,
+.job-modal .job-front h3 {
+    font-size: clamp(1.5rem, 4vmin, 2rem);
+    margin: .25rem 0 0;
+}
+
+/* The back only lives in the expanded panel */
+article.job .job-back { display: none; }
+
+.job-when,
+.job-where {
+    font-size: .8em;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    opacity: .7;
+}
+
+.job-face h3 small {
+    font-size: .45em;
+    vertical-align: middle;
+    padding: .2em .5em;
+    margin-left: .3em;
+    border-radius: 99px;
+    background: var(--accent-color);
+    color: #111;
+    text-shadow: none;
+    white-space: nowrap;
+}
+
+.job-role {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.job-stat {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto !important;
+    padding-top: var(--spacing-medium);
+}
+
+.job-stat strong {
+    font: var(--heading-weight) 2.5em/1 var(--heading-font), serif;
+    letter-spacing: -0.025em;
+    color: var(--accent-color);
+}
+
+.job-stat span {
+    opacity: .85;
+    max-width: 22em;
+}
+
+.job-close {
+    position: absolute;
+    top: var(--spacing-medium);
+    right: var(--spacing-medium);
+    z-index: 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    font: 2rem/1 sans-serif;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    opacity: .7;
+    transition: opacity .2s, transform .3s var(--easing);
+}
+
+.job-close:hover,
+.job-close:focus-visible {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Expanded panel */
+.job-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.job-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 41;
+    pointer-events: none;
+}
+
+.job-modal .job-face {
+    position: absolute;
+    pointer-events: auto;
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Front copy keeps the grid card's glass look; the panel gets the theme background */
+.job-modal .job-back {
+    background: var(--body-bg);
+    background-attachment: fixed;
+}
+
+.job-modal .job-back {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--spacing-large) calc(var(--spacing-large) * 1.5);
+    padding: calc(var(--spacing-large) * 1.5);
+    /* No scrolling: the placeholder image shrinks to make everything fit */
+    overflow: hidden;
+}
+
+.job-modal .job-intro { min-height: 0; }
+
+.job-modal .job-media {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.job-modal .job-media img {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.job-modal .job-intro,
+.job-modal .job-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+}
+
+.job-modal .job-intro h3 {
+    font-size: clamp(2.5rem, 7vmin, 5rem);
+}
+
+.job-modal .job-intro .job-stat {
+    margin-top: var(--spacing-medium) !important;
+}
+
+.job-modal .job-intro .job-stat strong {
+    font-size: clamp(3rem, 10vmin, 6rem);
+}
+
+.job-modal .job-detail {
+    /* Scales with the window height so the panel never needs to scroll */
+    font-size: clamp(.8em, .6vw + 1.5vh, 1.1em);
+    line-height: 1.65;
+}
+
+.job-desc {
+    display: grid;
+    gap: var(--spacing-medium);
+}
+
+.job-desc p { margin: 0; }
+
+/* Placeholder image + short line under the title in the open panel */
+.job-media {
+    margin: var(--spacing-medium) 0 0;
+}
+
+.job-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.job-blurb {
+    opacity: .85;
+    max-width: 22em;
+}
+
+/* Logo on the open panel links to the company site and lights up in its colour */
+.job-logo-link {
+    display: inline-block;
+    align-self: flex-start;
+    color: inherit;
+    text-decoration: none;
+}
+
+.job-logo-link h3 {
+    margin: 0;
+    transition: color .3s var(--easing), transform .3s var(--easing);
+}
+
+.job-logo-link:hover h3,
+.job-logo-link:focus-visible h3 {
+    color: var(--brand, var(--link-color));
+    transform: translateY(-2px);
+}
+
+.job-tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.job-tags li {
+    font-size: .8em;
+    padding: .25em .85em;
+    border-radius: 99px;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-medium);
+    margin-top: auto !important;
+    padding-top: var(--spacing-medium);
+}
+
+
+@media (max-width: 50rem) {
+    .job-face { padding: var(--spacing-medium); }
+    .job-stat strong { font-size: 2em; }
+    .job-modal .job-back {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: var(--spacing-medium);
+        padding: var(--spacing-large) var(--spacing-medium);
+    }
+    .job-modal .job-detail { font-size: .95em; }
+
+}
+
+html.js .jobs > article {
+    opacity: 0;
+    transform-origin: 50% top;
+    transform: perspective(900px) rotateX(-90deg);
+    transition: transform .4s var(--easing), opacity .4s var(--easing);
+}
+
+html.js section.in-view .jobs > article {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--scrollspy-duration);
+}
+
+html.js section.in-view .jobs > article:nth-child(1) { transition-delay: 1.5s; }
+html.js section.in-view .jobs > article:nth-child(2) { transition-delay: 1.75s; }
+html.js section.in-view .jobs > article:nth-child(3) { transition-delay: 2s; }
+html.js section.in-view .jobs > article:nth-child(4) { transition-delay: 2.25s; }
+html.js section.in-view .jobs > article:nth-child(5) { transition-delay: 2.5s; }
+
+/* / */
+
+/* Gallery: photos in a CD-selection style carousel */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.jukebox {
+    --photo-w: min(19rem, 29vw, 38vh);
+    --photo-h: var(--photo-w); /* square */
+    width: 100%;
+    /* Photos further down the line fade out at the right edge instead of overflowing the page */
+    overflow-x: clip;
+    -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+    mask-image: linear-gradient(to right, #000 80%, transparent);
+    /* The fade mask also cuts off anything outside the box, so leave room for the
+       photos' drop shadows (otherwise they end in a hard-edged dark rectangle) */
+    padding: 1rem 0 3rem 3rem;
+    margin: -1rem 0 -3rem -3rem;
+    width: calc(100% + 3rem);
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.jukebox-rack {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: calc(var(--photo-h) + 1.5rem);
+    perspective: 1200px;
+    touch-action: pan-y;
+}
+
+.jukebox-rack > li {
+    position: absolute;
+    /* Left-aligned: the front photo starts flush with the text (JS nudges it right
+       when there are earlier photos to show on the left) */
+    left: calc(var(--photo-w) * .5);
+    top: 0;
+    width: var(--photo-w);
+    margin-left: calc(var(--photo-w) / -2);
+    transform-style: preserve-3d;
+    transition: transform .8s var(--easing), opacity .6s var(--easing);
+    will-change: transform;
+}
+
+.disc {
+    display: block;
+    width: 100%;
+    height: var(--photo-h);
+    padding: 0;
+    border: 0;
+    border-radius: .75rem;
+    background: #fff;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: .25rem .5rem 1.25rem rgba(0, 0, 0, .3);
+    transition: box-shadow .6s var(--easing);
+}
+
+.disc img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.jukebox-rack > li.is-active .disc {
+    cursor: zoom-in;
+    box-shadow: .5rem 1rem 2.5rem rgba(0, 0, 0, .4);
+}
+
+/* Captions aren't shown under the photos; their text is still used as the photo's
+   title in the full-screen viewer and for screen readers */
+.disc-caption {
+    display: none;
+}
+
+
+
+@media (max-width: 50rem) {
+    .jukebox { --photo-w: min(58vw, 33vh); }
+}
+
+/* Reveal: the carousel slides in when the section scrolls into view */
+html.js #photos .jukebox {
+    opacity: 0;
+    transform: translateX(10vw);
+    transition: transform .4s var(--easing), opacity .4s var(--easing);
+}
+
+html.js #photos.in-view .jukebox {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--scrollspy-duration);
+    transition-delay: 1.25s;
+}
+
+/* Photo viewer: same footprint as the Work panel, photo on the left, text on the right
+   (photo on top, text underneath on narrow or portrait screens) */
+.photo-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.photo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 41;
+    width: min(90vw, 1200px);
+    height: 88vh;
+    height: 88dvh;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 32%, 26rem);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.photo-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: .75rem;
+    background: var(--body-bg);
+    background-attachment: fixed;
+    box-shadow: 0 .2rem 1rem rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+
+.photo-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: calc(var(--spacing-large) * 1.5);
+    padding-right: 0;
+}
+
+.photo-media img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: .5rem;
+    background: #fff; /* same backing as in the carousel, for transparent images */
+    box-shadow: .25rem .5rem 1.25rem rgba(0, 0, 0, .3);
+    will-change: transform, clip-path;
+}
+
+.photo-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    min-height: 0;
+    padding: calc(var(--spacing-large) * 1.5);
+    padding-top: calc(var(--spacing-large) * 1.5 + 2.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.photo-text > * { margin: 0; }
+
+.photo-text h3 {
+    font-size: clamp(2rem, 5vmin, 3.5rem);
+}
+
+@media (max-width: 50rem), (max-aspect-ratio: 1/1) {
+    .photo-modal {
+        width: calc(100vw - 24px);
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .photo-media {
+        padding: calc(var(--spacing-large) + 2.5rem) var(--spacing-medium) 0;
+    }
+
+    .photo-text {
+        max-height: 40vh;
+        padding: var(--spacing-large) var(--spacing-medium);
+    }
+}
+
+#performance-notice {
+    --performance-notice-bottom: var(--spacing-large);
+    padding: var(--spacing-medium);
+    font-size: .8em;
+    color: #fff;
+    text-align: center;
+    position: fixed;
+    left: 50%;
+    bottom: var(--performance-notice-bottom);
+    z-index: 99;
+    width: max-content;
+    max-width: 90%;
+    transform: translate(-50%, calc(100% + var(--performance-notice-bottom) + var(--spacing-medium)));
+    transition: transform 1s var(--easing);
+    border-radius: .5rem;
+}
+
+@media (orientation: landscape) {
+    #performance-notice { --performance-notice-bottom: var(--spacing-medium); }
+}
+
+#performance-notice::before {
+    background: var(--accent-color);
+    display: block;
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: .5rem;
+    z-index: -1;
+    opacity: .75;
+}
+
+#performance-notice p {
+    margin: 0;
+}
+
+#performance-notice.active {
+    transform: translate(-50%, 0);
+}
+
+#fps {
+    position: fixed;
+    left: var(--spacing-medium);
+    bottom: var(--spacing-medium);
+    color: var(--accent-color);
+    transform: scale(0);
+    transition: transform .5s 5.5s var(--easing);
+}
+
+html.dev.loaded #fps {
+    transform: scale(1);
+}
+
+html.no-js #fps,
+html.no-js #performance-notice {
+    display: none;
+}
+
+#utils {
+    position: fixed;
+    z-index: 1;
+    left: var(--spacing-medium);
+    top: var(--spacing-medium);
+    display: grid;
+    grid-auto-flow: column;
+    grid-gap: var(--spacing-medium);
+}
+
+#utils a {
+    display: inline-block;
+    grid-row: 1;
+    font-size: 0;
+    line-height: 1;
+    transform: scale(0);
+    transition: transform .5s 5s var(--easing);
+}
+
+#utils a:empty {
+    grid-row: 2;
+    width: 1rem;
+    height: 1rem;
+}
+
+#utils a::before {
+    font-size: 1rem;
+    margin: 0;
+}
+
+#utils a:nth-child(1) { transition-delay: 5s; }
+#utils a:nth-child(2) { transition-delay: 5.25s; }
+#utils a:nth-child(3) { transition-delay: 5.5s; }
+#utils a:nth-child(4) { transition-delay: 5.75s; }
+#utils a:nth-child(5) { transition-delay: 6s; }
+
+html.loaded #utils a {
+    transform: scale(1);
+}
+
+html.no-js a[data-toggle-bg3d],
+html.no-js a[href="?dev=true"] {
+    display: none;
+}
+
+
+/* Social links shown as icons only */
+a.icon-only {
+    display: inline-block;
+    font-size: 1.5em;
+    margin-right: .75em;
+    text-decoration: none;
+}
+
+a.icon-only::before {
+    margin-right: 0;
+}
+
+/* Font Awesome "envelope-square": same family and size as the LinkedIn square */
+.icon-mail:before { content: "\f199"; }
+
+/* Keep the first lines of text clear of the close button */
+.job-modal .job-detail { padding-right: 2.5rem; }
+@media (max-width: 50rem) {
+    .job-modal .job-detail { padding-right: 0; }
+    .job-modal .job-intro { padding-right: 2.5rem; }
+}
+
+/* Company logos in place of the name (mono, in the text colour, so they suit every theme) */
+h3.job-logo {
+    line-height: 1;
+    /* Same-height slot for every logo (the tallest is ~1.08em), centred, so the
+       location and title lines below line up across cards */
+    display: flex;
+    align-items: center;
+    height: 1.15em;
+}
+
+h3.job-logo::before {
+    content: "";
+    display: block;
+    /* Logos sit at ~0.9em tall; very wide ones are capped so they don't look heavier */
+    width: min(100%, calc(4.8em * var(--size, 1)), calc(var(--ratio) * .9em * var(--size, 1)));
+    aspect-ratio: var(--ratio);
+    background-color: currentColor;
+    -webkit-mask: var(--logo) left center / contain no-repeat;
+    mask: var(--logo) left center / contain no-repeat;
+}
+
+.logo-polymarket   { --logo: url(../assets/logos/polymarket.svg);   --ratio: 5.423; --size: 1.2; --brand: #4870ff; }
+.logo-kikoff       { --logo: url(../assets/logos/kikoff.svg);       --ratio: 4.149; --brand: #c4fa6c; }
+.logo-wealthsimple { --logo: url(../assets/logos/wealthsimple.svg); --ratio: 6.066; --size: 1.3; --brand: #c8b6ff; }
+.logo-eon-media    { --logo: url(../assets/logos/eon-media.svg);    --ratio: 4.696; --brand: #3b93d0; }
+
+article.job .job-front h3.job-logo,
+.job-modal .job-front h3.job-logo {
+    margin: .5rem 0 .25rem;
+}
+
+/* Brand colours on hover (Work cards) */
+.brand-polymarket   { --brand: #4870ff; }
+.brand-kikoff       { --brand: #c4fa6c; }
+.brand-eon-media    { --brand: #3b93d0; } /* Eon's #025380, lifted so it reads on dark backgrounds */
+.brand-wealthsimple { --brand: #c8b6ff; } /* Pale purple */
+
+article.job .job-front,
+article.job .job-front .job-role {
+    transition: color .3s, background-color .3s;
+}
+
+article.job[class*=brand-]:hover .job-front,
+article.job[class*=brand-]:focus-visible .job-front,
+article.job[class*=brand-]:hover .job-front .job-role,
+article.job[class*=brand-]:focus-visible .job-front .job-role {
+    color: var(--brand);
+}
+
+/* "See my LinkedIn" line under the Work cards */
+.jobs-more {
+    margin: var(--spacing-large) 0 0;
+}
+
+/* Comes in once the last card has flipped down (4th card starts at 2.25s) */
+html.js .jobs-more {
+    opacity: 0;
+    transform: translate(2rem, 0); /* slides in from the right, like the About icons */
+    transition: transform .4s var(--easing), opacity .4s var(--easing);
+}
+
+html.js section.in-view .jobs-more {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--scrollspy-duration);
+    transition-delay: 2.75s;
+}
+
+/* Inside the logo link the heading has no width of its own, so size the logo directly */
+.job-logo-link h3.job-logo::before {
+    width: min(calc(4.8em * var(--size, 1)), calc(var(--ratio) * .9em * var(--size, 1)));
+}
+
+/* Pointer over a clickable 3D object */
+html.bg3d-link-hover,
+html.bg3d-link-hover body,
+html.bg3d-link-hover body * {
+    cursor: pointer;
+}
+
+/* Below ~1100px four cards get too cramped (locations and titles start wrapping) */
+@media (max-width: 68.75rem) {
+    .jobs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Cards measure their own width: when they're narrow enough that a long date wraps
+   (e.g. "Jan – May & Sep – Dec 2025"), every card reserves two lines for the date so
+   logos, locations and titles stay lined up across the row */
+.job-front {
+    container-type: inline-size;
+}
+
+@container (max-width: 200px) {
+    .job-when {
+        min-height: 2lh;
+    }
+}
+
+/* Contact: "Go back to the top" sits apart from the social icons above it */
+#contact nav + nav {
+    margin-top: calc(var(--spacing-large) * 1.5);
+}
+
+/* Contact: the social icons follow straight on from "Or find me online:" */
+#contact header {
+    margin-bottom: var(--spacing-small);
+}
