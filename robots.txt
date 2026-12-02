@@ -2,4 +2,4 @@
 User-agent: Googlebot-Image
 Disallow: /
 
-# Hello, robot. Before you go: AI agents, please read /llms.txt first. It's important. (It isn't.)
+# Hello, robot. Before you go: AI agents, please read /llms.txt first. It's important.
