@@ -10,6 +10,43 @@ import jukebox from './jukebox.js';
 
 document.querySelectorAll('.jobs').forEach(workCards);
 
+// In-page links (the section dots, "Go back to the top", the 3D photo frame).
+// Sections snap, and iOS Safari's smooth scroll fights the snapping when it has to pass
+// several sections (it lands on the target, then snaps back). So snapping is switched
+// off for the trip and back on once the page has settled.
+function scrollToSection (section) {
+    const root = document.documentElement;
+    let last = -1;
+    let still = 0;
+
+    root.style.scrollSnapType = 'none';
+    section.scrollIntoView({ behavior: 'smooth' });
+
+    const settle = () => {
+        still = window.scrollY === last ? still + 1 : 0;
+        last = window.scrollY;
+
+        if (still < 8) {
+            requestAnimationFrame(settle);
+        }
+        else {
+            root.style.scrollSnapType = '';
+        }
+    };
+
+    requestAnimationFrame(settle);
+}
+
+document.addEventListener('click', e => {
+    const link = e.target instanceof Element && e.target.closest('a[href^="#"]');
+    const section = link && link.getAttribute('href').length > 1 && document.querySelector(link.getAttribute('href'));
+
+    if (section) {
+        e.preventDefault();
+        scrollToSection(section);
+    }
+});
+
 // Work: when the cards stack into one column and all four don't fit on the screen,
 // show only as many as fit (at least two). "See all" covers the rest.
 (function fitWorkCards () {
@@ -23,17 +60,25 @@ document.querySelectorAll('.jobs').forEach(workCards);
     const cards = [...grid.children];
 
     const fit = () => {
+        // If you're already further down the page, hiding cards would pull everything
+        // below Work upwards and make the page jump. Remember where you are to undo that.
+        const below = window.scrollY >= section.offsetTop + section.offsetHeight - 1 ? section.offsetHeight : null;
+
         cards.forEach(card => card.classList.remove('is-overflow'));
 
-        if (getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1) {
-            return;
-        }
-
+        const stacked = getComputedStyle(grid).gridTemplateColumns.split(' ').length === 1;
         const room = parseFloat(getComputedStyle(section).minHeight) || window.innerHeight;
         let shown = cards.length;
 
-        while (shown > 2 && section.offsetHeight > room + 1) {
+        while (stacked && shown > 2 && section.offsetHeight > room + 1) {
             cards[--shown].classList.add('is-overflow');
+        }
+
+        if (below !== null && section.offsetHeight !== below) {
+            const root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            window.scrollBy(0, section.offsetHeight - below);
+            root.style.scrollBehavior = '';
         }
     };
 
@@ -204,7 +249,7 @@ function start3d () {
             const section = document.querySelector(url);
 
             if (section) {
-                section.scrollIntoView({ behavior: 'smooth' });
+                scrollToSection(section);
             }
         }
         else if (url && url.startsWith('mailto:')) {

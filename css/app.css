@@ -888,6 +888,9 @@ html.js section.in-view .jobs > article:nth-child(5) { transition-delay: 2.5s; }
 
 .disc {
     display: block;
+    /* Keeps iOS from flickering the rotated photos mid-animation */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     width: 100%;
     height: var(--photo-h);
     padding: 0;
@@ -926,12 +929,14 @@ html.js section.in-view .jobs > article:nth-child(5) { transition-delay: 2.5s; }
 
     /* Phones: the front photo sits in the middle with the others fanned out on both
        sides, fading out at both edges */
+    /* No fade mask here: on iOS a mask over 3D-rotated photos flickers while swiping.
+       The side photos fade out by themselves instead (see jukebox.js). */
     .jukebox {
         padding-right: 3rem;
         margin-right: -3rem;
         width: calc(100% + 6rem);
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
-        mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .jukebox-rack > li {
@@ -1280,12 +1285,4 @@ html.bg3d-link-hover body * {
 /* Contact: the social icons follow straight on from "Or find me online:" */
 #contact header {
     margin-bottom: var(--spacing-small);
-}
-
-/* About subtitle: on very narrow screens, swap "Site under construction." for a nudge */
-.narrow-only { display: none; }
-
-@media (max-width: 50rem) {
-    .wide-only { display: none; }
-    .narrow-only { display: inline; }
 }

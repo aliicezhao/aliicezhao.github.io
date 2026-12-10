@@ -42,7 +42,8 @@ export default function jukebox (root) {
 			// Carousel is left-aligned: only a couple of earlier photos fit on the left,
 			// more upcoming ones preview on the right. Further ones fade out gently.
 			const hidden = centred.matches ? a > 3 : (d < -2 || d > 9);
-			li.style.opacity = hidden ? 0 : Math.max(0.3, 1 - a * 0.1);
+			// Phones have no edge fade, so the side photos fade more steeply
+			li.style.opacity = hidden ? 0 : (centred.matches ? [1, 0.75, 0.4, 0.15][a] : Math.max(0.3, 1 - a * 0.1));
 			li.style.pointerEvents = hidden ? 'none' : '';
 			li.classList.toggle('is-active', d === 0);
 			li.querySelector('.disc').tabIndex = d === 0 ? 0 : -1;
@@ -99,6 +100,7 @@ export default function jukebox (root) {
 		}
 	});
 	window.addEventListener('pointerup', () => { startX = null; });
+	window.addEventListener('pointercancel', () => { startX = null; });
 
 	// Clicks: side disc -> bring to front, front disc -> open
 	items.forEach((li, i) => {
