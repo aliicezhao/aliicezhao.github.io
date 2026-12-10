@@ -16,11 +16,14 @@ export default function jukebox (root) {
 	let active = 0; // start at the first photo (left-aligned)
 
 	// ---------- Rack layout ----------
+	// Phones: the front photo is centred (CSS puts it in the middle), others on both sides
+	const centred = window.matchMedia('(max-width: 50rem)');
+
 	const layout = () => {
 		const w = items[0].offsetWidth;
 		// Make room on the left for up to 2 earlier photos, so the row stays left-aligned
 		const before = Math.min(active, 2);
-		const shift = before ? (w * 0.66 + (before - 1) * w * 0.28 + w * 0.25) - w * 0.5 : 0;
+		const shift = (before && !centred.matches) ? (w * 0.66 + (before - 1) * w * 0.28 + w * 0.25) - w * 0.5 : 0;
 
 		items.forEach((li, i) => {
 			const d = i - active;
@@ -38,7 +41,7 @@ export default function jukebox (root) {
 			li.style.zIndex = 100 - a;
 			// Carousel is left-aligned: only a couple of earlier photos fit on the left,
 			// more upcoming ones preview on the right. Further ones fade out gently.
-			const hidden = d < -2 || d > 9;
+			const hidden = centred.matches ? a > 3 : (d < -2 || d > 9);
 			li.style.opacity = hidden ? 0 : Math.max(0.3, 1 - a * 0.1);
 			li.style.pointerEvents = hidden ? 'none' : '';
 			li.classList.toggle('is-active', d === 0);

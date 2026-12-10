@@ -9,14 +9,53 @@ import workCards from './work-cards.js';
 import jukebox from './jukebox.js';
 
 document.querySelectorAll('.jobs').forEach(workCards);
+
+// Work: when the cards stack into one column and all four don't fit on the screen,
+// show only as many as fit (at least two). "See all" covers the rest.
+(function fitWorkCards () {
+    const section = document.getElementById('work');
+    const grid = section && section.querySelector('.jobs');
+
+    if (!grid) {
+        return;
+    }
+
+    const cards = [...grid.children];
+
+    const fit = () => {
+        cards.forEach(card => card.classList.remove('is-overflow'));
+
+        if (getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1) {
+            return;
+        }
+
+        const room = parseFloat(getComputedStyle(section).minHeight) || window.innerHeight;
+        let shown = cards.length;
+
+        while (shown > 2 && section.offsetHeight > room + 1) {
+            cards[--shown].classList.add('is-overflow');
+        }
+    };
+
+    let queued = false;
+    window.addEventListener('resize', () => {
+        if (!queued) {
+            queued = true;
+            requestAnimationFrame(() => { queued = false; fit(); });
+        }
+    });
+
+    fit();
+    window.addEventListener('load', fit);
+
+    if (document.fonts) {
+        document.fonts.ready.then(fit);
+    }
+})();
 jukebox(document.querySelector('[data-jukebox]'));
 
-// Function to detect if the device is mobile
-function isMobileDevice() {
-    return window.matchMedia('(max-width: 767px)').matches;
-}
-
-if (!isMobileDevice()) {
+// The 3D background
+function start3d () {
     const bg3dParams = {
         dev: getParams.get('dev') ? true : false,
         postProcessing: {
@@ -136,12 +175,30 @@ if (!isMobileDevice()) {
         });
     }
 
+    // A click only counts if it started on a 3D object: the press must land on free space
+    // over the object, and the pointer can't travel far before release (so dragging through
+    // the photos, or selecting text, never fires a link on the way out)
+    let press = null;
+
+    document.addEventListener('pointerdown', e => {
+        press = (e.isPrimary && e.button === 0 && bg3dRunning && isFree(e.target))
+            ? { x: e.clientX, y: e.clientY, url: window.bg3d.linkAt(e.clientX, e.clientY) }
+            : null;
+    }, true);
+
     document.addEventListener('click', e => {
-        if (!bg3dRunning || !isFree(e.target) || (window.getSelection && String(window.getSelection()))) {
+        const start = press;
+        press = null;
+
+        if (!start || !start.url || !bg3dRunning || !isFree(e.target) || (window.getSelection && String(window.getSelection()))) {
             return;
         }
 
-        const url = window.bg3d.linkAt(e.clientX, e.clientY);
+        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) {
+            return;
+        }
+
+        const url = start.url;
 
         if (url && url.startsWith('#')) {
             const section = document.querySelector(url);
@@ -177,6 +234,9 @@ if (!isMobileDevice()) {
     });
 
 }
+
+// Start the 3D (phones included)
+start3d();
 
 ////////////
 // Splitting

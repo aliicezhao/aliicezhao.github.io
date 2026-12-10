@@ -93,6 +93,8 @@ export default class Bg3d {
 		this.scene = new THREE.Scene();
 		this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: true}); // NOTE: alpha does not work well with our postProcessing, but keeping it true here for backwards compat
 		this.camera = new THREE.PerspectiveCamera(this.config.fov, this.el.clientWidth / this.el.clientHeight, 0.01, 5000);
+		this.focusX = 0;
+		this.framePhoneView();
 
 		// Enable shadows
 		this.renderer.shadowMap.enabled = true;
@@ -152,8 +154,10 @@ export default class Bg3d {
 				else if (node.isLight) {
 					node.castShadow = true;
 					node.shadow.bias = -0.0002;
-					node.shadow.mapSize.width = 512 * 8;
-					node.shadow.mapSize.height = 512 * 8;
+					// Phones: smaller shadow maps (much lighter on the GPU, barely visible difference on a small screen)
+					const shadowSize = window.matchMedia('(max-width: 767px)').matches ? 1024 : 512 * 8;
+					node.shadow.mapSize.width = shadowSize;
+					node.shadow.mapSize.height = shadowSize;
 					node.shadow.camera.near = 1;
 					node.shadow.camera.far = 1000;
 
@@ -260,8 +264,46 @@ export default class Bg3d {
 		}
 	}
 
+	// Narrow screens: the camera shots are framed for a wide screen with the objects on the
+	// right, so a plain centred crop cuts them off. As the screen narrows, pan the view towards
+	// the section's objects (its "fx": their centre, in -1..1 across a 16:10 frame) and pull
+	// back a little so more of them fit. Wide screens are left exactly as they are.
+	framePhoneView () {
+		const camera = this.camera;
+		const update = camera.updateProjectionMatrix.bind(camera);
+		const REF = 1.6;
+		const NARROWEST = 0.5;
+		const PAN = 0.5; // how far towards the objects to pan on the narrowest screens (1 = all the way)
+
+		camera.updateProjectionMatrix = () => {
+			update();
+
+			const aspect = camera.aspect;
+
+			if (aspect >= REF) {
+				return;
+			}
+
+			const t = Math.min(1, (REF - aspect) / (REF - NARROWEST));
+			const zoomOut = 1 + 0.3 * t;
+			const halfWidth = zoomOut * aspect / REF; // visible half-width, in 16:10 frame units
+			const f = 1 / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+			const m = camera.projectionMatrix.elements;
+
+			m[0] = f / (zoomOut * aspect);
+			m[5] = f / zoomOut;
+			m[8] = (this.focusX || 0) * t * PAN / halfWidth;
+			camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+		};
+	}
+
 	setCameraPos (newPos) {
 		this.currentCameraPos = Object.assign({fov: this.config.fov}, newPos);
+
+		if (newPos.fx !== undefined && newPos.fx !== this.focusX) {
+			this.focusX = newPos.fx;
+			this.camera.updateProjectionMatrix();
+		}
 
 		// Position
 		this.camera.position.x = newPos.x;
@@ -313,6 +355,7 @@ export default class Bg3d {
 			ry: this.camera.rotation.y,
 			rz: this.camera.rotation.z,
 			fov: this.camera.fov,
+			fx: this.focusX || 0,
 			focus: 1.0,
 			aperture: 0.025
 		};

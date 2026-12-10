@@ -540,6 +540,11 @@ article.job:focus-visible {
     outline-offset: 3px;
 }
 
+/* Cards that don't fit on a short screen (see fitWorkCards in app.js) */
+article.job.is-overflow {
+    display: none;
+}
+
 article.job.is-away {
     visibility: hidden;
 }
@@ -918,6 +923,20 @@ html.js section.in-view .jobs > article:nth-child(5) { transition-delay: 2.5s; }
 
 @media (max-width: 50rem) {
     .jukebox { --photo-w: min(58vw, 33vh); }
+
+    /* Phones: the front photo sits in the middle with the others fanned out on both
+       sides, fading out at both edges */
+    .jukebox {
+        padding-right: 3rem;
+        margin-right: -3rem;
+        width: calc(100% + 6rem);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+    }
+
+    .jukebox-rack > li {
+        left: 50%;
+    }
 }
 
 /* Reveal: the carousel slides in when the section scrolls into view */
@@ -1261,4 +1280,12 @@ html.bg3d-link-hover body * {
 /* Contact: the social icons follow straight on from "Or find me online:" */
 #contact header {
     margin-bottom: var(--spacing-small);
+}
+
+/* About subtitle: on very narrow screens, swap "Site under construction." for a nudge */
+.narrow-only { display: none; }
+
+@media (max-width: 50rem) {
+    .wide-only { display: none; }
+    .narrow-only { display: inline; }
 }
